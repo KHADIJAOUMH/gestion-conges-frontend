@@ -1,0 +1,23 @@
+<div class="user-leaves-container">
+    <div *ngIf="isLoading">Chargement...</div>
+        <div *ngIf="!isLoading">
+        
+        <table *ngIf="leaves.length > 0; else noLeaves">
+            <tr>
+            <th>Début</th>
+            <th>Fin</th>
+            <th>Motif</th>
+            <th>Statut</th>
+            </tr>
+            <tr *ngFor="let leave of leaves">
+            <td>{{ leave.dateDebut }}</td>
+            <td>{{ leave.dateFin }}</td>
+            <td>{{ leave.motif }}</td>
+            <td>{{ leave.status }}</td>
+            </tr>
+        </table>
+        <ng-template #noLeaves>
+            <p>Aucun congé trouvé pour cet utilisateur.</p>
+        </ng-template>
+        </div>
+    </div>

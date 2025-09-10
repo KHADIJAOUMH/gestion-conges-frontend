@@ -1,0 +1,538 @@
+
+.user-leaves-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Loading State */
+.user-leaves-container > div:first-child {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+  color: white;
+  font-size: 20px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  animation: pulse 2s infinite;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+.user-leaves-container > div:first-child::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+  animation: rotate 10s linear infinite;
+}
+
+.user-leaves-container > div:first-child::after {
+  content: '';
+  width: 40px;
+  height: 40px;
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  border-top: 4px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-left: 20px;
+}
+
+/* Main Content Container */
+.user-leaves-container > div:last-child {
+  background: white;
+  border-radius: 25px;
+  padding: 0;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.2);
+  animation: slideInUp 0.8s ease-out;
+  overflow: hidden;
+  position: relative;
+}
+
+.user-leaves-container > div:last-child::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 50%, #667eea 100%);
+  background-size: 200% 100%;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+/* Header Title */
+.user-leaves-container h2 {
+  color: white;
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0;
+  padding: 40px 50px 30px;
+  text-align: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  position: relative;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.user-leaves-container h2::before {
+  content: '👤';
+  font-size: 32px;
+  margin-right: 15px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.user-leaves-container h2::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 60%);
+  animation: float 8s ease-in-out infinite;
+}
+
+/* Table Styles */
+.user-leaves-container table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  position: relative;
+  animation: fadeIn 1s ease-out 0.3s both;
+}
+
+.user-leaves-container table tr:first-child {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border-bottom: 3px solid #667eea;
+}
+
+.user-leaves-container table th {
+  padding: 25px 30px;
+  text-align: left;
+  font-weight: 700;
+  color: #1f2937;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  border-right: 1px solid #e5e7eb;
+}
+
+.user-leaves-container table th:last-child {
+  border-right: none;
+}
+
+.user-leaves-container table th::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  transform: scaleX(0);
+  animation: expandWidth 0.8s ease-out 0.5s both;
+}
+
+.user-leaves-container table tbody tr {
+  transition: all 0.3s ease;
+  position: relative;
+  border-bottom: 1px solid #f1f5f9;
+  animation: slideInLeft 0.6s ease-out;
+}
+
+.user-leaves-container table tbody tr:nth-child(1) { animation-delay: 0.6s; }
+.user-leaves-container table tbody tr:nth-child(2) { animation-delay: 0.7s; }
+.user-leaves-container table tbody tr:nth-child(3) { animation-delay: 0.8s; }
+.user-leaves-container table tbody tr:nth-child(4) { animation-delay: 0.9s; }
+.user-leaves-container table tbody tr:nth-child(5) { animation-delay: 1.0s; }
+
+.user-leaves-container table tbody tr:hover {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  transform: translateX(10px) scale(1.01);
+  box-shadow: 0 8px 30px rgba(102, 126, 234, 0.15);
+  border-left: 4px solid #667eea;
+}
+
+.user-leaves-container table tbody tr:nth-child(even) {
+  background: linear-gradient(135deg, #ffffff 0%, #fafbfc 100%);
+}
+
+.user-leaves-container table tbody tr:nth-child(even):hover {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+}
+
+.user-leaves-container table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.user-leaves-container table td {
+  padding: 20px 30px;
+  color: #374151;
+  font-weight: 500;
+  font-size: 15px;
+  vertical-align: middle;
+  position: relative;
+  border-right: 1px solid #f1f5f9;
+  transition: all 0.2s ease;
+}
+
+.user-leaves-container table td:last-child {
+  border-right: none;
+}
+
+.user-leaves-container table td:hover {
+  background: rgba(102, 126, 234, 0.05);
+  color: #1f2937;
+}
+
+/* Status Column Styling */
+.user-leaves-container table td:last-child {
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+
+/* Status-specific row styling */
+.user-leaves-container table tbody tr:has(td:last-child:contains("PENDING")) {
+  border-left: 4px solid transparent;
+  background: linear-gradient(135deg, #fef9e7 0%, #ffffff 100%);
+}
+
+.user-leaves-container table tbody tr:has(td:last-child:contains("APPROVED")) {
+  border-left: 4px solid transparent;
+  background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%);
+}
+
+.user-leaves-container table tbody tr:has(td:last-child:contains("REJECTED")) {
+  border-left: 4px solid transparent;
+  background: linear-gradient(135deg, #fef2f2 0%, #ffffff 100%);
+}
+
+/* No Leaves State */
+.user-leaves-container p {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 350px;
+  text-align: center;
+  font-size: 18px;
+  color: #6b7280;
+  font-weight: 500;
+  margin: 0;
+  padding: 50px;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.user-leaves-container p::before {
+  content: '📄';
+  font-size: 64px;
+  margin-bottom: 20px;
+  opacity: 0.6;
+  animation: bounce 3s ease-in-out infinite;
+}
+
+.user-leaves-container p::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(102, 126, 234, 0.03) 0%, transparent 70%);
+  animation: rotate 15s linear infinite;
+}
+
+/* Animations */
+@keyframes pulse {
+  0%, 100% { 
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% { 
+    opacity: 0.9;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes expandWidth {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes float {
+  0%, 100% { 
+    transform: translateY(0px) rotate(0deg); 
+  }
+  50% { 
+    transform: translateY(-15px) rotate(180deg); 
+  }
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-15px);
+  }
+  60% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .user-leaves-container {
+    padding: 15px;
+  }
+  
+  .user-leaves-container h2 {
+    font-size: 24px;
+    padding: 35px 40px 25px;
+  }
+  
+  .user-leaves-container table th,
+  .user-leaves-container table td {
+    padding: 18px 20px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 768px) {
+  .user-leaves-container {
+    padding: 10px;
+  }
+  
+  .user-leaves-container h2 {
+    font-size: 20px;
+    padding: 30px 25px 20px;
+  }
+  
+  .user-leaves-container h2::before {
+    font-size: 24px;
+    margin-right: 10px;
+  }
+  
+  /* Transformation du tableau en cards sur mobile */
+  .user-leaves-container table,
+  .user-leaves-container table tr,
+  .user-leaves-container table th,
+  .user-leaves-container table td {
+    display: block;
+  }
+  
+  .user-leaves-container table {
+    background: transparent;
+    box-shadow: none;
+  }
+  
+  .user-leaves-container table tr:first-child {
+    display: none;
+  }
+  
+  .user-leaves-container table tbody tr {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    padding: 25px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    transform: none;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .user-leaves-container table tbody tr::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(102, 126, 234, 0.02) 0%, transparent 70%);
+    animation: rotate 20s linear infinite;
+  }
+  
+  .user-leaves-container table tbody tr:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(102, 126, 234, 0.2);
+  }
+  
+  .user-leaves-container table td {
+    border: none;
+    padding: 12px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #f3f4f6;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .user-leaves-container table td:last-child {
+    border-bottom: none;
+    margin-top: 10px;
+    padding-top: 15px;
+    border-top: 2px solid #f1f5f9;
+  }
+  
+  .user-leaves-container table td::before {
+    content: attr(data-label);
+    font-weight: 700;
+    color: #374151;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    flex: 0 0 35%;
+  }
+  
+  .user-leaves-container table tbody tr td:nth-child(1)::before { content: "Début"; }
+  .user-leaves-container table tbody tr td:nth-child(2)::before { content: "Fin"; }
+  .user-leaves-container table tbody tr td:nth-child(3)::before { content: "Motif"; }
+  .user-leaves-container table tbody tr td:nth-child(4)::before { content: "Statut"; }
+  
+  .user-leaves-container p {
+    padding: 40px 20px;
+    min-height: 280px;
+    font-size: 16px;
+  }
+  
+  .user-leaves-container p::before {
+    font-size: 48px;
+  }
+}
+
+@media (max-width: 480px) {
+  .user-leaves-container h2 {
+    font-size: 18px;
+    padding: 25px 20px 15px;
+  }
+  
+  .user-leaves-container h2::before {
+    font-size: 20px;
+    margin-right: 8px;
+  }
+  
+  .user-leaves-container table tbody tr {
+    padding: 20px;
+    margin-bottom: 15px;
+  }
+  
+  .user-leaves-container table td {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+  
+  .user-leaves-container table td::before {
+    flex: none;
+    color: #667eea;
+    font-size: 11px;
+  }
+  
+  .user-leaves-container p {
+    padding: 30px 15px;
+    font-size: 14px;
+  }
+  
+  .user-leaves-container p::before {
+    font-size: 40px;
+  }
+}
+
+/* Table container avec rounded corners */
+.user-leaves-container > div:last-child {
+  border-radius: 25px;
+  overflow: hidden;
+}
+
+/* Animation d'entrée progressive pour les éléments */
+.user-leaves-container table th:nth-child(1) { animation: slideInDown 0.6s ease-out 0.4s both; }
+.user-leaves-container table th:nth-child(2) { animation: slideInDown 0.6s ease-out 0.5s both; }
+.user-leaves-container table th:nth-child(3) { animation: slideInDown 0.6s ease-out 0.6s both; }
+.user-leaves-container table th:nth-child(4) { animation: slideInDown 0.6s ease-out 0.7s both; }
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Focus states pour l'accessibilité */
+.user-leaves-container table tbody tr:focus-within {
+  outline: 3px solid rgba(102, 126, 234, 0.5);
+  outline-offset: 2px;
+}

@@ -1,0 +1,35 @@
+<div class="historique-container">
+  <h2>Mon Historique de Congés</h2>
+
+  <div *ngIf="isLoading">Chargement...</div>
+  <div *ngIf="errorMessage">{{ errorMessage }}</div>
+
+  <table *ngIf="!isLoading && conges.length > 0">
+    <thead>
+      <tr>
+        <th>Date de Début</th>
+        <th>Date de Fin</th>
+        <th>Motif</th>
+        <th>Statut</th>
+        <th>Type</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let conge of conges">
+        <td>{{ conge.dateDebut | date }}</td>
+        <td>{{ conge.dateFin | date }}</td>
+        <td>{{ conge.motif || '-' }}</td>
+        <td>{{ conge.status }}</td>
+        <td>{{ conge.typeCongeName }}</td>
+
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!isLoading && conges.length === 0">
+    <p>Aucun historique de congés trouvé.</p>
+  </div>
+</div>
+
+
+

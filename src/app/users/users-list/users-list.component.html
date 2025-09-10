@@ -1,0 +1,150 @@
+<div class="user-management-container">
+  <h2>Gestion des Utilisateurs</h2>
+
+  <div *ngIf="successMessage" class="alert success">{{ successMessage }}</div>
+  <div *ngIf="errorMessage" class="alert error">{{ errorMessage }}</div>
+
+  <div *ngIf="isLoading" class="loading">Chargement...</div>
+
+  <div *ngIf="!isAdding && !isEditing && !selectedUser && !isLoading">
+    <button (click)="startAddUser()" class="btn primary">➕ Ajouter un utilisateur</button>
+
+    <table class="user-table">
+      <thead>
+        <tr>
+          <th>Nom d’utilisateur</th>
+          <th>Email</th>
+          <th>Nom complet</th>
+          <th>Rôles</th>
+          <th>Date de naissance</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of users">
+          <td>{{ user.username }}</td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.firstName }} {{ user.lastName }}</td>
+          <td>{{ user.roles?.join(', ') }}</td>
+          <td>{{ user.dateOfBirth | date }}</td>
+          <td>
+            <button (click)="viewUser(user)" class="btn info">👁 Voir</button>
+            <button (click)="startEditUser(user)" class="btn warning">✏ Modifier</button>
+            <button (click)="deleteUser(user.id)" class="btn danger">🗑 Supprimer</button>
+            <button class="btn primary" [routerLink]="['/users', user.id, 'leaves']">📄 Congés</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="selectedUser && !isEditing && !isAdding" class="user-detail">
+  <h3>Détails de l'utilisateur</h3>
+  <p><strong>Nom d’utilisateur :</strong> {{ selectedUser.username }}</p>
+  <p><strong>Email :</strong> {{ selectedUser.email }}</p>
+  <p><strong>Nom complet :</strong> {{ selectedUser.firstName }} {{ selectedUser.lastName }}</p>
+  <p><strong>CIN :</strong> {{ selectedUser.cin }}</p>
+  <p><strong>Téléphone :</strong> {{ selectedUser.phone || 'N/A' }}</p>
+  <p><strong>Adresse :</strong> {{ selectedUser.address || 'N/A' }}</p>
+  <p><strong>Date de naissance :</strong> {{ selectedUser.dateOfBirth | date }}</p>
+  <p><strong>Rôle(s) :</strong> {{ getRoles(selectedUser) }}</p>
+
+
+
+
+    <button (click)="closeDetail()" class="btn secondary">← Retour</button>
+  </div>
+
+  <div *ngIf="isAdding || isEditing" class="form-container">
+    <h3>{{ isAdding ? 'Ajouter un nouvel utilisateur' : 'Modifier l’utilisateur' }}</h3>
+
+    <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+      <!-- Username -->
+      <div class="form-group">
+        <label>Nom d’utilisateur</label>
+        <input type="text" formControlName="username" [readonly]="isEditing" />
+        <small *ngIf="getFieldError('username')">{{ getFieldError('username') }}</small>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" formControlName="email" />
+        <small *ngIf="getFieldError('email')">{{ getFieldError('email') }}</small>
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <label>Mot de passe</label>
+        <input type="password" formControlName="password" />
+        <small *ngIf="isAdding && getFieldError('password')">{{ getFieldError('password') }}</small>
+        <small *ngIf="isEditing"></small>
+      </div>
+
+      <!-- Prénom -->
+      <div class="form-group">
+        <label>Prénom</label>
+        <input type="text" formControlName="firstName" />
+        <small *ngIf="getFieldError('firstName')">{{ getFieldError('firstName') }}</small>
+      </div>
+
+      <!-- Nom -->
+      <div class="form-group">
+        <label>Nom</label>
+        <input type="text" formControlName="lastName" />
+        <small *ngIf="getFieldError('lastName')">{{ getFieldError('lastName') }}</small>
+      </div>
+
+      <!-- CIN -->
+      <div class="form-group">
+        <label>CIN</label>
+        <input type="text" formControlName="cin" [readonly]="isEditing" />
+        <small *ngIf="getFieldError('cin')">{{ getFieldError('cin') }}</small>
+      </div>
+
+      <!-- Téléphone -->
+      <div class="form-group">
+        <label>Téléphone</label>
+        <input type="text" formControlName="phone" />
+        <small *ngIf="getFieldError('phone')">{{ getFieldError('phone') }}</small>
+      </div>
+
+      <!-- Adresse -->
+      <div class="form-group">
+        <label>Adresse</label>
+        <input type="text" formControlName="address" />
+        <small *ngIf="getFieldError('address')">{{ getFieldError('address') }}</small>
+      </div>
+
+      <!-- Date de naissance -->
+      <div class="form-group">
+        <label>Date de naissance</label>
+        <input type="date" formControlName="dateOfBirth" />
+        <small *ngIf="getFieldError('dateOfBirth')">{{ getFieldError('dateOfBirth') }}</small>
+      </div>
+
+      <!-- Rôles -->
+      <div class="form-group">
+        <label>Rôles</label>
+        <select formControlName="roles" multiple class="multi-select">
+          <option value="ROLE_ADMIN">Admin</option>
+          <!--<option value="ROLE_MANAGER">Manager</option>-->
+          <option value="ROLE_EMPLOYEE">Utilisateur</option>
+        </select>
+        <small *ngIf="getFieldError('roles')">{{ getFieldError('roles') }}</small>
+      </div>
+
+      <!-- Boutons -->
+      <button type="submit" class="btn primary">
+        {{ isAdding ? 'Enregistrer l’utilisateur' : 'Mettre à jour' }}
+      </button>
+      <button type="button" (click)="resetForm()" class="btn secondary">Annuler</button>
+    </form>
+  </div>
+</div>
+
+
+
+
+
+

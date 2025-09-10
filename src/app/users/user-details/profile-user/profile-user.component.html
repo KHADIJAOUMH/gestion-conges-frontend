@@ -1,0 +1,98 @@
+<div class="dashboard-container">
+  <div *ngIf="isLoading" class="loading">
+    <div class="spinner"></div>
+    <p>Chargement du profil utilisateur...</p>
+  </div>
+
+  <div *ngIf="errorMessage && !isLoading" class="error-message">
+    <p>{{ errorMessage }}</p>
+  </div>
+
+  <div *ngIf="user && !isLoading" class="dashboard-content">
+    <section class="dashboard-section">
+      <h2>Profil Utilisateur</h2>
+      <div class="profile-card">
+        <div class="profile-header">
+          <h3>Informations Personnelles</h3>
+          <button class="btn-edit" (click)="toggleEdit()">
+            {{ isEditing ? 'Annuler' : 'Modifier le profil' }}
+          </button>
+        </div>
+
+        <div class="profile-details">
+          <!-- Nom d'utilisateur -->
+          <div class="detail-row">
+            <div class="detail-label">Nom d’utilisateur</div>
+            <div class="detail-value">
+              <input *ngIf="isEditing" [(ngModel)]="user.username" />
+              <span *ngIf="!isEditing">{{ user.username }}</span>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="detail-row">
+            <div class="detail-label">Email</div>
+            <div class="detail-value">
+              <input *ngIf="isEditing" [(ngModel)]="user.email" />
+              <span *ngIf="!isEditing">{{ user.email }}</span>
+            </div>
+          </div>
+
+          <!-- Prénom -->
+          <div class="detail-row">
+            <div class="detail-label">Prénom</div>
+            <div class="detail-value">
+              <input *ngIf="isEditing" [(ngModel)]="user.firstName" />
+              <span *ngIf="!isEditing">{{ user.firstName }}</span>
+            </div>
+          </div>
+
+          <!-- Nom -->
+          <div class="detail-row">
+            <div class="detail-label">Nom</div>
+            <div class="detail-value">
+              <input *ngIf="isEditing" [(ngModel)]="user.lastName" />
+              <span *ngIf="!isEditing">{{ user.lastName }}</span>
+            </div>
+          </div>
+
+          <!-- Téléphone -->
+          <div class="detail-row">
+            <div class="detail-label">Téléphone</div>
+            <div class="detail-value">
+              <input *ngIf="isEditing" [(ngModel)]="user.phone" />
+              <span *ngIf="!isEditing">{{ user.phone || '-' }}</span>
+            </div>
+          </div>
+
+          <!-- Adresse -->
+          <div class="detail-row">
+            <div class="detail-label">Adresse</div>
+            <div class="detail-value">
+              <input *ngIf="isEditing" [(ngModel)]="user.address" />
+              <span *ngIf="!isEditing">{{ user.address || '-' }}</span>
+            </div>
+          </div>
+
+          <!-- Date de naissance -->
+          <div class="detail-row">
+            <div class="detail-label">Date de naissance</div>
+            <div class="detail-value">{{ formatDate(user.dateOfBirth) }}</div>
+          </div>
+        </div>
+
+        <!-- Bouton de sauvegarde -->
+        <div *ngIf="isEditing" class="save-section">
+          <button class="btn-save" (click)="saveChanges()">Enregistrer les modifications</button>
+        </div>
+
+        <!-- Message de succès -->
+        <div *ngIf="successMessage" class="alert-success">
+          {{ successMessage }}
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+
